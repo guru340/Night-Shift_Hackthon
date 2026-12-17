@@ -1,0 +1,28 @@
+{
+  "name": "nightshift-status",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two Omega agents turn daily progress notes into a restartable project status report.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/cli.js",
+    "nightly": "node --env-file-if-exists=.env src/cli.js --nightly",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint src test --max-warnings=0",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info test/*.test.js",
+    "check": "npm run lint && npm run coverage",
+    "sonar": "npm run check && sonar-scanner"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "eslint-plugin-sonarjs": "4.2.3"
+  }
+}
