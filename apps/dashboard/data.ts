@@ -55,7 +55,8 @@ export function agentState(data: Snapshot, name: string) {
 export function executions(batches: Batch[], test: string) {
   return batches.map((batch, index) => {
     const result = batch.results.find(r => r.test === test);
-    const status = result ? (result.passed ? 'Passed' : 'Failed') : 'Unknown';
+    const outcome = result?.passed ? 'Passed' : 'Failed';
+    const status = result ? outcome : 'Unknown';
     return { run: index + 1, status, duration: result?.duration, trace: result?.trace || batch.error, batch };
   });
 }

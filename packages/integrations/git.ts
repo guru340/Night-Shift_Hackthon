@@ -36,7 +36,11 @@ export function tree(repo: string, sha: string, branch?: string) {
   if (!existsSync(root)) {
     git(repo, 'worktree','add', ...(branch ? ['-b',branch] : ['--detach']), root, sha);
   }
-  if (lstatSync(root).isSymbolicLink() || git(root,'rev-parse','--git-common-dir').replaceAll('\\','/') !== join(repo,'.git').replaceAll('\\','/')) throw new Error('Untrusted worktree');
+  const resolveCanonical = process.platform === 'win32' ? realpathSync.native : realpathSync;
+  const common = resolveCanonical(git(root, 'rev-parse', '--path-format=absolute', '--git-common-dir'));
+  const expected = resolveCanonical(join(repo, '.git'));
+  const canonical = (value: string) => value.toLowerCase();
+  if (lstatSync(root).isSymbolicLink() || canonical(common) !== canonical(expected)) throw new Error('Untrusted worktree');
   if (branch && git(root, 'branch','--show-current') !== branch) throw new Error('Unexpected branch');
   if (!branch && (git(root,'rev-parse','HEAD') !== sha || git(root,'status','--porcelain'))) throw new Error('Baseline changed');
   return root;
@@ -45,7 +49,8 @@ export function testPath(root: string, file: string) {
   if (!/^src\/test\/java\/(?:[\w$]+\/)*[\w$]+\.java$/.test(file)) throw new Error('Only Java test files permitted');
   const path = join(root,file);
   const stat = lstatSync(path);
-  if (!stat.isFile() || stat.nlink !== 1 || realpathSync(path) !== realpathSync(root) + sep + file.split('/').join(sep)) throw new Error('Unsafe test file');
+  const resolveCanonical = process.platform === 'win32' ? realpathSync.native : realpathSync;
+  if (!stat.isFile() || stat.nlink !== 1 || resolveCanonical(path) !== resolveCanonical(root) + sep + file.split('/').join(sep)) throw new Error('Unsafe test file');
   return path;
 }
 export function applyCandidate(root: string, sha: string, file: string, source: string) {

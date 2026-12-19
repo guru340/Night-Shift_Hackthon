@@ -1,8 +1,32 @@
-# NightShift — daily project status
+# FlakeGuard AI
 
 [![SonarQube Cloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=guru340_Night-Shift_Hackthon&metric=alert_status)](https://sonarcloud.io/dashboard?id=guru340_Night-Shift_Hackthon)
 
-Two Omega agents turn a day's local Markdown notes into `runs/YYYY-MM-DD/status.md`. The **progress analyst** extracts facts; the **status writer** receives the analyst's output, removes duplicates and drafts Wins, Blockers and Next steps. Neither agent has tools. The default text provider is deterministic and runs offline. A live Chat Completions provider is optional.
+> **You sleep. We test, investigate, repair and verify.**
+
+FlakeGuard AI is an evidence-first autonomous night shift for flaky Java tests. Omega coordinates Scout, Investigation, Repair, Verification, Pull Request and Morning Report roles. Tirion is the only automated source-code repair author; GitHub writes are guarded and dry-run is the default. The existing status-report workflow remains available as the local two-agent fallback. The project never turns an unavailable SonarQube gate into a pass.
+
+## What works now
+
+- Omega durable stages with SQLite receipts, file-backed memory and checkpoint recovery.
+- GitHub Actions inspection, isolated Git worktrees, Surefire XML parsing and Docker-isolated Maven/JaCoCo execution.
+- Evidence-based flaky classification: the same test must have both pass and fail observations under matching conditions.
+- Rule-based diagnosis plus guarded Tirion CLI repair proposals; only one low-risk test barrier replacement is admissible.
+- Exact-head SonarQube Cloud gate checks, draft-PR reconciliation and no automatic merge.
+- Express REST and SSE APIs, responsive React/Vite dashboard, sanitized HTML/Markdown/JSON morning reports.
+- A Spring Boot order sample with reproducible async, shared-state, order, clock, random and mock fixtures.
+
+## Run
+
+```powershell
+npm ci
+Copy-Item .env.example .env
+npm run doctor
+npm run dev
+npm run shift:start
+```
+
+Use `npm run shift:resume` after termination, `npm run shift:status` for the current state and `npm run report:generate` for exports. See [docs/CRASH_RECOVERY.md](docs/CRASH_RECOVERY.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
 ## Quick start
 

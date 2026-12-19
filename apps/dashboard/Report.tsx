@@ -10,13 +10,14 @@ export function Report({ data }: Readonly<{ data: Snapshot }>) {
   const failures = events.filter(e => e.error || e.status === 'failed');
   const recoveries = events.filter(e => e.status === 'recovered');
   const repaired = findings.filter(f => f.attempts.length);
+  const end = run?.ended ? stamp(run.ended) : run?.status;
   return <div className="stack">
     <section className="panel hero report-hero">
       <Landscape sunrise/>
       <div className="hero-content">
         <span className="kicker accent"><Sunrise size={18}/>Sunrise summary</span>
         <h2>Good morning<span className="accent">_</span></h2>
-        <p>{run ? `> ${stamp(run.started)} → ${run.ended ? stamp(run.ended) : run.status}` : '> Waiting for the first shift.'}</p>
+        <p>{run ? `> ${stamp(run.started)} → ${end}` : '> Waiting for the first shift.'}</p>
       </div>
     </section>
     <div className="flex gap-3 justify-between flex-wrap items-center">

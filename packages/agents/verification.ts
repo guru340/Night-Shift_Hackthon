@@ -44,7 +44,8 @@ function reserve(c:Context,f:Finding,n:number) {
 }
 export async function repair(c:Context, f:Finding, n:number) {
   if (f.classification !== 'flaky' || f.diagnosis?.risk !== 'low' || f.review || f.attempts.some(a=>a.localVerified)) return;
-  const branch = `flakeguard/${key(`${f.sha}:${f.test}`)}-${n}`;
+  const findingKey = key(`${f.sha}:${f.test}`);
+  const branch = `flakeguard/${findingKey}-${n}`;
   const attempt:Attempt = f.attempts[n-1] ?? {number:n,branch,after:[]};
   if (attempt.commit || attempt.error) return;
   f.attempts[n-1] = attempt;
@@ -77,7 +78,8 @@ async function validateCandidate(c:Context,f:Finding,a:Attempt) {
     a.after.push(result);
     save(c,f);
     if (!result.ok || result.conditions !== f.before[0].conditions || !result.results.some(r=>r.test === f.test && r.passed)) {
-      throw new Error(result.error || `Rerun ${i+1} failed or conditions differed: ${result.results.find(r=>!r.passed)?.trace ?? ''}`);
+      const trace = result.results.find(r => !r.passed)?.trace ?? '';
+      throw new Error(result.error || `Rerun ${i + 1} failed or conditions differed: ${trace}`);
     }
   }
   a.suite = await batch(c,root,undefined,`suite:${a.number}`,a.number);
