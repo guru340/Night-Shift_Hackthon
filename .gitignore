@@ -6,3 +6,8 @@ runs/
 notes/
 lcov.info
 .scannerwork/
+.flakeguard/
+reports/
+dist/
+target/
+*.tsbuildinfo

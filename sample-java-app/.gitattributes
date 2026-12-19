@@ -1,0 +1,4 @@
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+mvnwDebug text eol=lf
+mvnwDebug.cmd text eol=crlf
