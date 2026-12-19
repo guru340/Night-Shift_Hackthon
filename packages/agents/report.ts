@@ -205,3 +205,63 @@ function markdown(view: Snapshot, run: Shift) {
   }
   return lines.join('\n') + '\n';
 }
+
+const style = `
+:root{color-scheme:dark;--sun:#FACC15;--line:#2C2C32;--dim:#ACACB7}
+*{box-sizing:border-box}body{background:#09090B;color:#F4F4F5;margin:0;font:14px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+main{width:min(1100px,92%);margin:auto;padding:2rem 0 4rem}nav,footer,.row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+nav{padding-bottom:1rem;border-bottom:1px solid var(--line)}nav strong{margin-right:auto;letter-spacing:.12em}
+a{color:var(--sun);text-underline-offset:.28em}a:hover{color:white}header{position:relative;padding:2rem 0;isolation:isolate}
+header:after{content:'';z-index:-1;position:absolute;right:0;bottom:0;width:38%;height:90%;opacity:.95;
+background:repeating-linear-gradient(transparent 0 6px,#09090B 6px 10px),radial-gradient(circle at 50% 100%,#FB923C,#FACC15 43%,transparent 43.5%)}
+h1{font:700 clamp(2.3rem,6vw,4.6rem)/1.1 system-ui,sans-serif;letter-spacing:-.055em;margin:.6rem 0 1rem}
+p{margin:.25rem 0;color:var(--dim)}small,dt{color:var(--dim)}small,dt,nav,b{font-size:.77rem;letter-spacing:.07em;text-transform:uppercase}
+small,b,nav strong{color:var(--sun)}.stats{display:grid;grid-template-columns:repeat(6,1fr);background:var(--line);gap:1px;border:1px solid var(--line)}
+.stats div,article{background:#111114;padding:1.25rem}dl,dd{margin:0}.stats dd{font-size:clamp(1.05rem,1.6vw,1.55rem);font-weight:bold}
+aside{margin:1rem 0 2.5rem;padding:1rem 1.25rem;border-left:3px solid var(--sun);background:#FACC150D}aside b{display:block}
+h2{font-size:1.12rem;margin:0}h3{margin:0;font-size:1rem}article{margin:1rem 0;border:1px solid var(--line);border-radius:.5rem}
+article dl{display:grid;grid-template-columns:minmax(10rem,18%) 1fr;gap:.6rem 1rem;border-top:1px solid var(--line);padding-top:1rem;margin:1rem 0}
+footer{font-size:.85rem}summary{cursor:pointer;color:var(--dim)}details{padding-top:.75rem}li{margin:.55rem 0}
+@media(max-width:960px){.stats{grid-template-columns:repeat(3,1fr)}header:after{opacity:.18}}
+@media(max-width:600px){article dl{grid-template-columns:1fr;gap:.2rem}.stats{grid-template-columns:repeat(2,1fr)}dd{padding-bottom:.6rem}nav strong{width:100%}}
+@media print{body,article,.stats div{background:white;color:black}p,small,b,dt,a,nav strong{color:#333}article{break-inside:avoid}header:after{display:none}}`;
+
+function card(f: Finding) {
+  const details = facts(f).map(([key, value]) => `<dt>${html(key)}</dt><dd>${html(value)}</dd>`).join('');
+  const downloads = links(f).map(([label, url]) => `<a href="${html(url)}" rel="noreferrer">${html(label)}</a>`).join('');
+  return `<article id="${html(f.id)}"><div class="row"><b>${html(f.classification)}</b><h3>${html(f.test)}</h3></div>
+    <dl>${details}</dl><footer>${downloads}</footer></article>`;
+}
+
+function page(view: Snapshot, run: Shift) {
+  const metrics = summary(view).map(([key, value]) => `<div><dt>${key}</dt><dd>${html(value)}</dd></div>`).join('');
+  const timeline = view.events.map(e => `<li>${html([e.timestamp, e.agent, e.stage, e.status, e.error].filter(Boolean).join(' · '))}</li>`).join('');
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FlakeGuard AI · Morning report</title><style>${style}</style></head>
+<body><main><nav><strong>&gt;_ FlakeGuard AI</strong><a href="morning.md">Markdown</a><a href="morning.json">Shift JSON</a></nav>
+<header><small>Night shift / handoff</small><h1>Morning report</h1><p>${html(shiftInfo(run))}</p><p>${html(windowInfo(run))}</p></header>
+<dl class="stats">${metrics}</dl><aside><b>Next action</b>${html(view.nextAction)}</aside>
+<h2>Findings / ${view.findings.length}</h2>${view.findings.map(card).join('') || '<p>No findings recorded.</p>'}
+<details><summary>Event log / ${view.events.length}</summary><ol>${timeline}</ol></details></main></body></html>\n`;
+}
+
+export async function writeReports(store: Store, view: Snapshot): Promise<string> {
+  const data = sanitized(view);
+  const run = data.run;
+  if (!run || !safeId.test(run.id)) throw new Error('A valid shift is required to write reports');
+  const names = new Set(['morning']);
+  for (const { id } of data.findings) {
+    if (!safeId.test(id) || names.has(id.toLowerCase())) throw new Error('Invalid or duplicate evidence filename');
+    names.add(id.toLowerCase());
+  }
+  const output = directory(directory(store.root, 'reports'), run.id);
+  const write = (file: string, body: string) => writeFileAtomically(join(output, file), body);
+  const json = (record: Finding | Snapshot) => JSON.stringify(record, null, 2) + '\n';
+  for (const finding of data.findings) await write(`${finding.id}.json`, json(finding));
+  await write('morning.json', json(data));
+  await write('morning.md', markdown(data, run));
+  await write('morning.html', page(data, run));
+  return `reports/${run.id}/morning.html`;
+}
