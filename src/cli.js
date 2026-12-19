@@ -1,15 +1,18 @@
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { isDay, runReport } from './report.js';
+import { childPath, isDay, runReport } from './report.js';
 import { modelFromEnv } from './team.js';
 
 function pendingDays(root) {
-  const runs = join(root, 'runs');
+  const runs = childPath(root, 'runs');
   if (!existsSync(runs)) return [];
-  return readdirSync(runs).filter(day => isDay(day)
-    && existsSync(join(runs, day, 'checkpoint.json'))
-    && !existsSync(join(runs, day, 'status.md'))).sort();
+  return readdirSync(runs, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && isDay(entry.name))
+    .map(entry => entry.name)
+    .filter(day => {
+      const dir = childPath(runs, day);
+      return existsSync(childPath(dir, 'checkpoint.json')) && !existsSync(childPath(dir, 'status.md'));
+    }).sort();
 }
 
 export function reportDays(root, args, env, now) {

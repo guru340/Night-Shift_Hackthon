@@ -1,5 +1,7 @@
 # NightShift — daily project status
 
+[![SonarQube Cloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=guru340_Night-Shift_Hackthon&metric=alert_status)](https://sonarcloud.io/dashboard?id=guru340_Night-Shift_Hackthon)
+
 Two Omega agents turn a day's local Markdown notes into `runs/YYYY-MM-DD/status.md`. The **progress analyst** extracts facts; the **status writer** receives the analyst's output, removes duplicates and drafts Wins, Blockers and Next steps. Neither agent has tools. The default text provider is deterministic and runs offline. A live Chat Completions provider is optional.
 
 ## Quick start
@@ -53,7 +55,15 @@ Set `STATUS_BASE_URL` to a trusted HTTPS Chat Completions API base (without `/ch
 
 - `npm test` runs the Node tests, including abrupt process exit during the writer, retry, concurrent scheduling and date validation.
 - `npm run check` runs ESLint with the recommended SonarJS rules (no warnings allowed), then tests with Node's built-in coverage and produces `lcov.info`.
-- `npm run sonar` runs those checks and then the **SonarScanner CLI** (`sonar-scanner` on `PATH`). Set `SONAR_HOST_URL` and `SONAR_TOKEN` in the shell or CI secret store, not the application `.env`. Use a SonarQube project with the key `nightshift-status` or update `sonar-project.properties` to match. The scanner imports [JavaScript LCOV coverage](https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/test-coverage/javascript-typescript-test-coverage) and waits for the server's quality gate. Local lint is not a server gate result.
+- `npm run sonar` runs those checks and then SonarScanner CLI (6+ on `PATH`). Supply `SONAR_TOKEN` through the shell's secret manager, not the application `.env`.
+
+### SonarQube Cloud
+
+[Open the NightShift dashboard](https://sonarcloud.io/dashboard?id=guru340_Night-Shift_Hackthon) in the `guru340` organization. The scanner reads `sonar-project.properties`, imports `lcov.info` from the root and waits for the server's gate. A local lint or test result is not a Cloud gate verdict.
+
+1. In the Cloud project, turn off **Automatic Analysis** under **Administration → Analysis Method**. [LCOV import requires CI-based analysis](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/test-coverage/javascript-typescript-test-coverage).
+2. In GitHub **Settings → Secrets and variables → Actions**, add `SONAR_TOKEN` as a repository secret with permission to analyze this project. Never put the token in the workflow or badge URL.
+3. Push to `main` or select **Actions → SonarQube Cloud → Run workflow** on `main`. The [workflow](.github/workflows/sonarqube.yml) runs `npm ci` and `npm run check` before the scan. Fork and Dependabot pull requests run local checks without sharing the scan secret. Verify the latest analysis and coverage on the dashboard.
 
 ## Omega references
 

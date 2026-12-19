@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -86,7 +86,7 @@ test('schedule boundaries, manual dates and invalid or missing notes', async t =
   assert.deepEqual(reportDays(root, nightly, { STATUS_HOUR_UTC: '19' }, now), [day]);
   assert.throws(() => reportDays(root, nightly, { STATUS_HOUR_UTC: '24' }, now), /hour/u);
   assert.throws(() => reportDays(root, [...nightly, '--date', day], {}, now), /not both/u);
-  for (const invalid of ['2026-02-29', '2026-13-01', '../escape']) {
+  for (const invalid of ['2026-02-29', '2026-13-01', '../escape', '..\\escape', '2026-09-23/../other']) {
     await assert.rejects(main(root, ['--date', invalid], {}), /calendar date/u);
   }
   await assert.rejects(main(root, ['--date', '2026-09-22'], {}), { code: 'ENOENT' });
@@ -98,6 +98,33 @@ test('schedule boundaries, manual dates and invalid or missing notes', async t =
   assert.match(read('status.md'), /## Next steps\n\n- Collect feedback/u);
   assert.match(read('status.md'), /## Blockers\n\nNone reported\./u);
   assert.doesNotMatch(read('status.md'), /## Updates/u);
+});
+
+test('a linked run directory cannot redirect report or log writes', async t => {
+  const { root, dir } = project(t);
+  const target = join(root, 'runs-other');
+  mkdirSync(target);
+  mkdirSync(join(root, 'runs'));
+  symlinkSync(target, dir, 'junction');
+  await assert.rejects(main(root, ['--date', day], {}), /Linked files/u);
+  assert.equal(existsSync(join(target, 'events.jsonl')), false);
+  assert.equal(existsSync(join(target, 'status.md')), false);
+});
+
+test('a linked runs root is rejected before creating any directories under it', async t => {
+  const { root } = project(t);
+  const target = join(root, 'notes');
+  symlinkSync(target, join(root, 'runs'), 'junction');
+  await assert.rejects(runReport({ root, day }), /Linked files/u);
+  assert.equal(existsSync(join(target, day)), false);
+});
+
+test('a hard-linked journal cannot append to an unrelated file', async t => {
+  const { root, dir, source } = project(t);
+  mkdirSync(dir, { recursive: true });
+  linkSync(source, join(dir, 'events.jsonl'));
+  await assert.rejects(runReport({ root, day }), /Linked files/u);
+  assert.equal(readFileSync(source, 'utf8'), notes);
 });
 
 test('local inference is the default and live inference requires explicit HTTPS configuration', () => {
