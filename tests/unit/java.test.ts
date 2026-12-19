@@ -165,3 +165,34 @@ test('only an unambiguous test race qualifies as low risk; comments and unrelate
   assert.equal(diagnose('// Thread.sleep(10);\nString x = "Math.random()";', 'AssertionError').strategy, 'review');
   assert.equal(diagnose(`${race} @Test void other() { LocalDate.now(); }`, 'AssertionError').risk, 'review');
 });
+
+test('Docker smoke: trusted sample suite and async fixture', {
+  skip: process.env.FLAKEGUARD_DOCKER_TEST !== '1',
+}, async t => {
+  const root = 'sample-java-app';
+  const target = 'com.flakeguard.orders.AsyncTimingFixture#confirmationArrivesAfterShortWait';
+  const fixture = (await discover(root)).find(row => row.test === target);
+  assert.ok(fixture, 'Expected the async fixture in the trusted checkout');
+  const source = await fs.readFile(`${root}/${fixture.file}`, 'utf8');
+  const suiteBatch = await runMaven(root, undefined, 180000);
+  assert.ok(suiteBatch.ok, suiteBatch.error);
+  assert.ok(suiteBatch.results.every(r => r.passed) && suiteBatch.coverage !== null);
+  t.diagnostic(`${suiteBatch.results.length} suite tests passed; ${suiteBatch.coverage.toFixed(2)}% line coverage; ${suiteBatch.duration}ms`);
+  const attempts: Batch[] = [];
+  for (let n = 0; n < 6 && classify(attempts, target) !== 'flaky'; n++) {
+    const batch = await runMaven(root, target, 120000);
+    assert.ok(batch.ok, batch.error);
+    const result = batch.results.find(r => r.test === target);
+    assert.ok(result);
+    attempts.push(batch);
+    t.diagnostic(`Attempt ${n + 1}: ${result.passed ? 'passed' : 'failed'} in ${batch.duration}ms`);
+    if (!result.passed) {
+      const diagnosis = diagnose(source, result.trace);
+      t.diagnostic(`${diagnosis.strategy}, risk ${diagnosis.risk}: ${diagnosis.evidence.join('; ')}`);
+      assert.equal(diagnosis.strategy, 'async');
+      assert.equal(diagnosis.risk, 'low');
+    }
+  }
+  // Random scheduling is not guaranteed to produce both outcomes in a finite run.
+  t.diagnostic(`Observed classification: ${classify(attempts, target)}`);
+});

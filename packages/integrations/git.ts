@@ -6,7 +6,8 @@ import { directory, key, type Store } from '../persistence/store.ts';
 export function git(cwd: string, ...args: string[]) {
   const env = { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, GIT_TERMINAL_PROMPT: '0',
     GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null' };
-  return execFileSync('git', ['-c','core.hooksPath=disabled-hooks','-c','core.autocrlf=false',
+  const binary = process.env.GIT_EXECUTABLE || (process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git');
+  return execFileSync(binary, ['-c',`core.hooksPath=${process.platform === 'win32' ? 'NUL' : '/dev/null'}`,'-c','core.autocrlf=false',
     '-c','user.name=FlakeGuard AI','-c','user.email=flakeguard@localhost', ...args],
   { cwd, env, encoding: 'utf8', timeout: 60_000, maxBuffer: 4_000_000, windowsHide: true }).trimEnd();
 }

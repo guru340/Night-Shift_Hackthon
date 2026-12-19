@@ -12,7 +12,7 @@ export function validatePatch(source: string, proposal: unknown) {
   const { line, replacement } = patch.parse(proposal);
   const lines = source.split('\n');
   const original = lines[line - 1] ?? '';
-  if (!/^\s*Thread\.sleep\(\d+L?\);(?:\s*\/\/.*)?\s*$/.test(original)) throw new Error('Only one fixed sleep can change');
+  if (!/^Thread\.sleep\(\d+L?\);$/.test(original.split('//')[0].trim())) throw new Error('Only one fixed sleep can change');
   const match = /^(\w+)\.(join|get|close)\(\);$/.exec(replacement);
   if (!match) throw new Error('Only a completion barrier is allowed');
   const prefix = lines.slice(0, line - 1).join('\n');

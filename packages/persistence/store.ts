@@ -63,7 +63,7 @@ export class Store {
   event(runId: string, jobId: string, agent: string, stage: string, status: string, fields: Partial<Event> = {}) {
     const event: Event = { timestamp: now(), runId, jobId, agent, stage, status, action: stage,
       duration: 0, checkpoint: null, attempt: 1, ...fields };
-    const json = redact(JSON.stringify(event));
+    const json = JSON.stringify(event, (_, value) => typeof value === 'string' ? redact(value) : value);
     this.db.prepare('INSERT INTO events(run,data) VALUES(?,?)').run(runId, json);
     const dir = directory(directory(this.root, 'runs'), runId);
     const line = Object.entries(JSON.parse(json)).map(([k,v]) => `${k}=${v}`).join(' ');
