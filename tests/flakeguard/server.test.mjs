@@ -265,3 +265,17 @@ test.each(['start','resume','stop'])('GET cannot trigger %s', async action => {
   expect(deps.start).not.toHaveBeenCalled();
   expect(deps.resume).not.toHaveBeenCalled();
 });
+
+test.each(['pdf','xml','unknown'])('rejects unsupported %s without generating reports',async format=>{
+  const res=await request('/api/report/'+format);
+  expect(res.status).toBe(400);
+  expect(await res.json()).toEqual({error:'Invalid report format.'});
+  expect(deps.write).not.toHaveBeenCalled();
+});
+test.each(['', 'invalid id', null])('rejects invalid stored shift identifier %j',async id=>{
+  deps.current.mockReturnValue({...run,id});
+  const res=await request('/api/report/markdown');
+  expect(res.status).toBe(500);
+  expect(await res.json()).toEqual({error:'Invalid shift identifier.'});
+  expect(deps.write).not.toHaveBeenCalled();
+});
