@@ -1,0 +1,335 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for packages/workflows/omega.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">packages/workflows</a> omega.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">2.04% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1/49</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/25</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/10</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">2.32% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1/43</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, inputStep, outputStep, toolStep, type AgentWorkflowCheckpoint } from '@future-agi/omega-core';
+import { defineHarness, tool } from '@future-agi/omega-sdk';
+import { FileMemoryStore } from '@future-agi/omega-memory';
+import { join } from 'node:path';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { message, type Store } from '../persistence/store.ts';
+&nbsp;
+export const team = {
+  discover: 'Scout', reproduce: 'Scout', investigate: 'Investigation', repair: 'Repair',
+  verify: 'Verification', publish: 'Pull Request', report: 'Morning Report',
+} as const;
+export type Stage = keyof typeof team;
+export type Work = { stage: Stage; execute: () =&gt; Promise&lt;string&gt; };
+export type Harness = Awaited&lt;ReturnType&lt;ReturnType&lt;typeof defineHarness&gt;['start']&gt;&gt;;
+export function <span class="fstat-no" title="function not covered" >openHarness(</span>store: Store) {
+  const owned = <span class="cstat-no" title="statement not covered" >new Set&lt;string&gt;();</span>
+<span class="cstat-no" title="statement not covered" >  return defineHarness({ name: 'flakeguard', rootDir: join(store.home, 'omega'), sandbox: {</span>
+    kind: 'coordination-only',
+<span class="fstat-no" title="function not covered" >    as</span>ync createWorkspace() {
+      const rootDir = <span class="cstat-no" title="statement not covered" >await mkdtemp(join(store.home, 'coord-'));</span>
+<span class="cstat-no" title="statement not covered" >      owned.add(rootDir);</span>
+<span class="cstat-no" title="statement not covered" >      return { id: randomUUID(), providerId: 'coordination-only', rootDir, createdAt: new Date().toISOString() };</span>
+    },
+<span class="fstat-no" title="function not covered" >    as</span>ync exec() { <span class="cstat-no" title="statement not covered" >throw new Error('Agent shell access denied'); }</span>,
+<span class="fstat-no" title="function not covered" >    as</span>ync collectArtifacts() { <span class="cstat-no" title="statement not covered" >throw new Error('Agent file access denied'); }</span>,
+<span class="fstat-no" title="function not covered" >    as</span>ync destroyWorkspace({ rootDir }) {
+<span class="cstat-no" title="statement not covered" >      if (owned.delete(rootDir)) <span class="cstat-no" title="statement not covered" >await rm(rootDir, { recursive: true });</span></span>
+    },
+  } }).start();
+}
+&nbsp;
+// Handoffs use durable receipt references rather than copying source and traces into every checkpoint.
+export async function <span class="fstat-no" title="function not covered" >workflow(</span>store: Store, harness: Harness, run: string, job: string, work: Work[]) {
+  const checkpoint = <span class="cstat-no" title="statement not covered" >store.get&lt;AgentWorkflowCheckpoint&gt;('checkpoints', job);</span>
+<span class="cstat-no" title="statement not covered" >  if (checkpoint?.completedNodeIds.includes('finish')) <span class="cstat-no" title="statement not covered" >return;</span></span>
+  const tools = <span class="cstat-no" title="statement not covered" >new ToolRegistry();</span>
+  const steps = <span class="cstat-no" title="statement not covered" >work.map(<span class="fstat-no" title="function not covered" >({</span> stage, execute }, index) =&gt; {</span>
+    const role = <span class="cstat-no" title="statement not covered" >team[stage];</span>
+    const name = <span class="cstat-no" title="statement not covered" >`fg_${stage}`;</span>
+<span class="cstat-no" title="statement not covered" >    tools.register(tool({ name, description: `Perform ${stage} for the current job`, inputSchema: { previous: 'string' },</span>
+<span class="fstat-no" title="function not covered" >      as</span>ync execute({ previous }) {
+        const started = <span class="cstat-no" title="statement not covered" >Date.now();</span>
+<span class="cstat-no" title="statement not covered" >        store.event(run, job, role, stage, 'running');</span>
+        const agent = <span class="cstat-no" title="statement not covered" >harness.defineAgentProcess({ name: role.toLowerCase().replaceAll(' ', '-'), duty: stage,</span>
+<span class="fstat-no" title="function not covered" >          as</span>ync main(ctx) {
+            const receipt = <span class="cstat-no" title="statement not covered" >await store.once(`steps:${job}`, stage, execute);</span>
+<span class="cstat-no" title="statement not covered" >            ctx.memory.append({ data: { job, stage, previous, receipt } });</span>
+<span class="cstat-no" title="statement not covered" >            return receipt;</span>
+          } });
+        const result = <span class="cstat-no" title="statement not covered" >await agent.start();</span>
+<span class="cstat-no" title="statement not covered" >        if (result.error || result.value === undefined || result.record.status !== 'stopped') {</span>
+          const error = <span class="cstat-no" title="statement not covered" >result.error ?? new Error(`${role} process stopped without evidence`);</span>
+<span class="cstat-no" title="statement not covered" >          store.event(run, job, role, stage, 'failed', { error: message(error), duration: Date.now() - started });</span>
+<span class="cstat-no" title="statement not covered" >          throw error;</span>
+        }
+<span class="cstat-no" title="statement not covered" >        store.event(run, job, role, stage, 'completed', { duration: Date.now() - started });</span>
+<span class="cstat-no" title="statement not covered" >        return result.value;</span>
+      },
+    }));
+    const previous = <span class="cstat-no" title="statement not covered" >index ? `{{nodes.${work[index - 1].stage}.content}}` : '{{input.job}}';</span>
+<span class="cstat-no" title="statement not covered" >    return toolStep(stage, name, { arguments: { previous } });</span>
+  });
+  const <span class="cstat-no" title="statement not covered" >graph = defineWorkflow({ id: 'flakeguard', name: 'FlakeGuard AI', steps: [</span>
+    inputStep(), ...steps, outputStep('finish', { inputFrom: `nodes.${work.at(-1)?.stage}.content` }),
+  ] }).workflow;
+  const runtime = <span class="cstat-no" title="statement not covered" >new OmegaRuntime({ tools, memory: new FileMemoryStore(join(store.home, 'memory.json')) });</span>
+  const runner = <span class="cstat-no" title="statement not covered" >new AgentWorkflowRunner({ runtime, <span class="fstat-no" title="function not covered" >on</span>Event(event) {</span>
+<span class="cstat-no" title="statement not covered" >    if (event.kind !== 'workflow.checkpointed' || !event.checkpoint) <span class="cstat-no" title="statement not covered" >return;</span></span>
+    const cp = <span class="cstat-no" title="statement not covered" >event.checkpoint;</span>
+<span class="cstat-no" title="statement not covered" >    store.put('checkpoints', job, cp);</span>
+    const stage = <span class="cstat-no" title="statement not covered" >cp.completedNodeIds.at(-1) as Stage;</span>
+<span class="cstat-no" title="statement not covered" >    if (Object.hasOwn(team, stage)) <span class="cstat-no" title="statement not covered" >store.event(run, job, team[stage], stage, 'checkpoint', { checkpoint: cp.id });</span></span>
+  } });
+<span class="cstat-no" title="statement not covered" >  if (checkpoint) <span class="cstat-no" title="statement not covered" >store.event(run, job, 'Worker', 'resume', 'recovered', { checkpoint: checkpoint.id,</span></span>
+    duration: Date.now() - Date.parse(checkpoint.createdAt) });
+  const input = <span class="cstat-no" title="statement not covered" >{ input: { job } };</span>
+  const result = <span class="cstat-no" title="statement not covered" >checkpoint ? await runner.resume(graph, input, { checkpoint }) : await runner.run(graph, input);</span>
+<span class="cstat-no" title="statement not covered" >  if (result.status !== 'succeeded') <span class="cstat-no" title="statement not covered" >throw new Error(`Omega ${result.status}: ${message(JSON.stringify(result.output))}`);</span></span>
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-20T09:52:33.440Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+        <script src="../../tooltip.js"></script>
+        <script src="../../init.js"></script>
+    </body>
+</html>
+    

@@ -1,0 +1,269 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for apps/dashboard/Landscape.tsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">apps/dashboard</a> Landscape.tsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/4</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/15</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/4</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/4</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Shared night/sunrise illustration. All coordinates use the same 720 × 216 horizon.
+export function <span class="fstat-no" title="function not covered" >Landscape(</span>{ sunrise = <span class="branch-0 cbranch-no" title="branch not covered" >false </span>}: Readonly&lt;{ sunrise?: boolean }&gt;) {
+<span class="cstat-no" title="statement not covered" >  return &lt;svg aria-hidden="true" viewBox="0 0 720 216" preserveAspectRatio="xMaxYMid slice" className="landscape"&gt;</span>
+    &lt;defs&gt;
+      &lt;linearGradient id="sky" x2="0" y2="1"&gt;
+        &lt;stop stopColor={sunrise ? '#24233b' : '#10172d'} /&gt;
+        &lt;stop offset=".52" stopColor={sunrise ? '#b66558' : '#293d70'} /&gt;
+        &lt;stop offset=".76" stopColor={sunrise ? '#ffbd65' : '#6a75a5'} /&gt;
+        &lt;stop offset="1" stopColor="#1b2c4d" /&gt;
+      &lt;/linearGradient&gt;
+      &lt;linearGradient id="lake" x2="0" y2="1"&gt;&lt;stop stopColor="#394f80"/&gt;&lt;stop offset="1" stopColor="#141d32"/&gt;&lt;/linearGradient&gt;
+      &lt;radialGradient id="glow"&gt;&lt;stop stopColor="#ffe491" stopOpacity=".32"/&gt;&lt;stop offset="1" stopColor="#ffd661" stopOpacity="0"/&gt;&lt;/radialGradient&gt;
+      &lt;path id="pine" d="M0 0-5 13-2 12-8 23-4 22-11 35-6 33-13 47-2 44-2 52H2V44L13 47 6 33 11 35 4 22 8 23 2 12 5 13Z"/&gt;
+      &lt;path id="spark" d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" /&gt;
+    &lt;/defs&gt;
+    &lt;path fill="url(#sky)" d="M0 0h720v216H0z" /&gt;
+    &lt;g fill="#fff2c8" opacity={sunrise ? '.3' : '.9'}&gt;
+      {[[237,25],[291,58],[409,16],[582,37],[670,60],[631,19],[361,90]].map(<span class="fstat-no" title="function not covered" >([</span>x,y]) =&gt; <span class="cstat-no" title="statement not covered" >&lt;use key={x} href="#spark" x={x} y={y}/&gt;)</span>}
+      {[24,31,7,13,65,51,33,49,85,51,10,77,19,64,31,40,95,46,29,82,51,55,9,83,19,29,77,32,21,73,17,48,9,53,37,71,8,47,75,26].map(<span class="fstat-no" title="function not covered" >(y</span>,i) =&gt;
+<span class="cstat-no" title="statement not covered" >        &lt;circle key={`${i}-${y}`} cx={149 + i * 14.4} cy={y} r={i % 4 ? '.8' : '1.3'} /&gt;)</span>}
+    &lt;/g&gt;
+    &lt;path d="m392 66 46-20-38 19z" fill="#d6dffd" opacity=".54"/&gt;
+    &lt;circle cx="529" cy={sunrise ? 122 : 57} r="101" fill="url(#glow)" /&gt;
+    {sunrise ? &lt;circle cx="529" cy="122" r="41" fill="#ffec96" /&gt; :
+      &lt;path d="M532 28a30 30 0 1 0 24 43 29 29 0 0 1-24-43Z" fill="#ffdb66"/&gt;}
+    &lt;path fill="#465785" d="m90 129 86-27 21 4 68-38 53 41 48-9 49 18 61-21 29 24 16-3 15 5 51-31 58 23 75-18v86H90z"/&gt;
+    &lt;path fill="#273a63" d="m88 150 161-61 23 19 63-40 24 23 21 3 30 23 28 8 32 19 40-11 54-9 80-47 76 47v61H88Z"/&gt;
+    &lt;path fill="#93a2cd" opacity=".75" d="m293 95 42-27 24 23 21 3 16 13-31-10-11 2-17-18 1 11-11-9zm286 21 65-39 26 16-23-8-13 14-2-5z"/&gt;
+    &lt;path fill="#182a4b" d="m135 121 106-6 70 21 35-13 77 22 43 12 108-19 146-17v59H135Z"/&gt;
+    &lt;path fill="url(#lake)" d="M240 154h480v62H240Z"/&gt;
+    &lt;path fill="none" stroke="#8197c7" opacity=".55" d="M359 165h80m-40 5h67m-143 8h78m44-20h69m-95 22h66m-101 10h26m49-16h20m-53 23h46"/&gt;
+    &lt;g fill="#132039"&gt;
+      {[15,22,32,20,29,34,23,18,25,12,18,10,12,7,16,12].map(<span class="fstat-no" title="function not covered" >(h</span>eight,i) =&gt;
+<span class="cstat-no" title="statement not covered" >        &lt;use key={`${i}-${height}`} href="#pine" transform={`translate(${295+i*8} ${154-height}) scale(${height/52})`}/&gt;)</span>}
+    &lt;/g&gt;
+    &lt;path fill="#101b31" d="m458 156 91-23 123-9 48 10v33l-134-6Z"/&gt;
+    &lt;g fill="#101a2f"&gt;
+      &lt;use href="#pine" transform="translate(529 104) scale(.9)"/&gt;&lt;use href="#pine" transform="translate(511 120) scale(.65)"/&gt;
+      &lt;use href="#pine" transform="translate(639 88) scale(1.2)"/&gt;&lt;use href="#pine" transform="translate(657 76) scale(1.4)"/&gt;
+    &lt;/g&gt;
+    &lt;g transform="translate(542 99)"&gt;
+      &lt;path fill="#0b1325" d="M0 45V22L19 4h41l14 17v24Z"/&gt;
+      &lt;path fill="#20263a" d="M0 45V22L19 4l18 18v23Z"/&gt;
+      &lt;path stroke="#8d95b4" strokeWidth="2" d="M-5 24 19 1h41l18 20M19 1l22 23" fill="none"/&gt;
+      &lt;path fill="#10182a" d="M49 9V-5h7V9Z" /&gt;
+      &lt;path fill="#ffce68" d="M8 27h8v9H8zm12 0h9v9h-9zm25-1h6v8h-6zm12 0h6v8h-6z"/&gt;
+      &lt;circle fill="url(#glow)" cx="17" cy="32" r="29"/&gt;
+    &lt;/g&gt;
+    &lt;path stroke="#f6ca75" opacity=".58" d="M542 165h39m-34 4h27m-32 5h40m-25 5h15m-24 8h27"/&gt;
+    &lt;path fill="#0b1120" d="m0 111 182 20 95 36 105 22 52 27H0zm720 17-80 38-32 16-61 13-54 21h227Z" /&gt;
+    &lt;g fill="#0b1120"&gt;
+      &lt;use href="#pine" transform="translate(268 62) scale(2.4)"/&gt;&lt;use href="#pine" transform="translate(301 104) scale(1.6)"/&gt;
+      &lt;use href="#pine" transform="translate(328 132) scale(1.2)"/&gt;&lt;use href="#pine" transform="translate(365 146)"/&gt;
+      &lt;use href="#pine" transform="translate(689 26) scale(3)"/&gt;&lt;use href="#pine" transform="translate(649 105) scale(1.9)"/&gt;
+      &lt;use href="#pine" transform="translate(620 137) scale(1.2)"/&gt;&lt;use href="#pine" transform="translate(717 72) scale(2.4)"/&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;;
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-20T09:52:21.503Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+        <script src="../../tooltip.js"></script>
+        <script src="../../init.js"></script>
+    </body>
+</html>
+    
