@@ -12,7 +12,7 @@ function pendingDays(root) {
     .filter(day => {
       const dir = childPath(runs, day);
       return existsSync(childPath(dir, 'checkpoint.json')) && !existsSync(childPath(dir, 'status.md'));
-    }).sort();
+    }).sort((a, b) => a.localeCompare(b));
 }
 
 export function reportDays(root, args, env, now) {
