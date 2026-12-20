@@ -74,7 +74,7 @@ export function Preferences({ settings, onSaved }: Readonly<{ settings: Settings
       {state === 'error' && <p className="error" role="alert">{error}</p>}
       {state === 'saved' && <p className="success" role="status"><Check size={16}/>Settings saved for future shifts.</p>}
       <button type="button" className="button" disabled={state === 'pending'} onClick={() => setState('idle')}>Reset</button>
-      <button className="button primary" disabled={state === 'pending'}><Save size={16}/>{state === 'pending' ? 'Saving…' : 'Save settings'}</button>
+      <button type="submit" className="button primary" disabled={state === 'pending'}><Save size={16}/>{state === 'pending' ? 'Saving…' : 'Save settings'}</button>
     </div>
   </form>;
 }
