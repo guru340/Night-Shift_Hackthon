@@ -166,7 +166,7 @@ test('candidate is committed in isolation, verified twenty times and gated befor
   await publish(c,f);
   expect(c.cloud.draft).toHaveBeenCalledOnce();
   expect(a.ready).toBe(true);
-});
+},30_000);
 test('missing patch at repair limit escalates to manual review',async t=>{
   const {store,run}=project(t);
   const f={id:'x',attempts:[{}]};

@@ -19,8 +19,11 @@ if (command === 'start') {
   console.log(JSON.stringify(currentShift(store) ?? { status: 'idle', settings: settings(store) }, null, 2));
 } else if (command === 'stop') {
   const run = currentShift(store);
-  if (run) { store.put('shifts', run.id, { ...run, status: 'stopped', stop: true, ended: new Date().toISOString() }); console.log(`Stopped ${run.id}`); }
-  else console.log('No active shift.');
+  if (run?.status === 'running') {
+    store.put('shifts', run.id, { ...run, status: 'stopped', stop: true, ended: new Date().toISOString(), current: undefined });
+    store.put('stop', run.id, true);
+    console.log(`Stopped ${run.id}`);
+  } else console.log('No active shift.');
 } else if (command === 'report') {
   const run = currentShift(store);
   if (!run) throw new Error('No shift exists.');

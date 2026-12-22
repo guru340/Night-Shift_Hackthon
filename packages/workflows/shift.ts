@@ -44,8 +44,9 @@ async function reproduceStage(store: Store, run: Shift, target: Target, job: str
 
   const batches: Batch[] = [];
   for (const item of tests.slice(0, limits.batch)) {
+    const testKey = key(`${target.sha}:${item.test}`);
     for (let attempt = 0; attempt < run.settings.repetitions; attempt++) {
-      const receipt = `test:${key(`${target.sha}:${item.test}`)}:${attempt + 1}`;
+      const receipt = `test:${testKey}:${attempt + 1}`;
       const batch = await store.once<Batch>(`ops:${job}`, receipt, () =>
         runMaven(target.repo, item.test, limits.timeout));
       batches.push(batch);
@@ -73,99 +74,249 @@ async function investigateStage(store: Store, run: Shift, target: Target) {
     const trace = traces[0] ?? '';
     const review = classification === 'inconclusive' || classification === 'failing'
       ? `Manual review required: ${classification} evidence under identical conditions was not established.` : undefined;
+    let status: Finding['status'] = 'observed';
+    if (classification === 'flaky') status = 'investigation complete';
+    else if (review) status = 'manual review';
     saveFinding(store, run.id, {
       id: key(`${target.sha}:${item.test}`), sha: target.sha, test: item.test, file: item.file,
       before, baseline, classification, seeds, failureTrace: trace,
       evidence: { conditions, seeds, traces }, attempts: [],
-      status: classification === 'flaky' ? 'investigation complete' : review ? 'manual review' : 'observed',
+      status,
       review, diagnosis: diagnose(source, trace),
     });
   }
   return JSON.stringify({ findings: store.list<Finding>(`findings:${run.id}`).length });
 }
 
-async function executeStage(store: Store, run: Shift, target: Target, job: string, stage: Stage) {
-  if (stage === 'discover') return discoverStage(store, run, target);
-  if (stage === 'reproduce') return reproduceStage(store, run, target, job);
-  if (stage === 'investigate') return investigateStage(store, run, target);
-  const findings = store.list<Finding>(`findings:${run.id}`);
-  const context: Context = { store, run, repo: target.repo, job };
-  if (stage === 'repair') {
-    const safe = findings.filter(finding => finding.classification === 'flaky' && finding.diagnosis?.risk === 'low');
-    if (run.settings.dryRun) {
-      for (const finding of safe) {
-        finding.status = 'repair queued (dry-run review-only)';
-        finding.review = 'Dry-run: repair is queued for review; no Tirion or GitHub writes were performed.';
-        saveFinding(store, run.id, finding);
-      }
-      store.event(run.id, job, 'Repair', stage, safe.length ? 'queued' : 'review', {
-        action: 'repair-queued-review-only',
-      });
-      return JSON.stringify({ safeCandidates: safe.length, dryRun: true, queued: safe.length });
-    }
-    let proposed = 0;
+async function repairStage(store: Store, run: Shift, context: Context, findings: Finding[]) {
+  const safe = findings.filter(finding => finding.classification === 'flaky' && finding.diagnosis?.risk === 'low');
+  if (run.settings.dryRun) {
     for (const finding of safe) {
-      for (let number = 1; number <= run.settings.attempts; number++) {
-        await repairFinding(context, finding, number);
-        saveFinding(store, run.id, finding);
-        proposed += finding.attempts[number - 1]?.repaired ? 1 : 0;
-      }
-    }
-    store.event(run.id, job, 'Repair', stage, safe.length ? 'queued' : 'review', {
-      action: 'tirion-repair-queue', attempt: run.settings.attempts,
-    });
-    return JSON.stringify({ safeCandidates: safe.length, proposed, dryRun: false });
-  }
-  if (stage === 'verify') {
-    let checked = 0;
-    for (const finding of findings) {
-      for (const attempt of finding.attempts.filter(item => item.repaired || item.commit)) {
-        if (!attempt.localVerified) {
-          await verifyFinding(context, finding, attempt.number);
-          checked++;
-        }
-        saveFinding(store, run.id, finding);
-      }
-    }
-    const verified = findings.filter(finding => finding.attempts.some(attempt => attempt.localVerified === true)).length;
-    return JSON.stringify({ checked, verified });
-  }
-  if (stage === 'publish') {
-    if (run.settings.dryRun) return JSON.stringify({ published: 0, reason: 'dry-run review-only' });
-    const cloud = new Cloud({ repository: run.settings.repository, branch: run.settings.branch, writes: true, apiLimit: limits.api });
-    const publishing: Context = { ...context, cloud };
-    let published = 0;
-    for (const finding of findings) {
-      if (!finding.attempts.some(attempt => attempt.localVerified === true)) continue;
-      await publishFinding(publishing, finding);
+      finding.status = 'repair queued (dry-run review-only)';
+      finding.review = 'Dry-run: repair is queued for review; no Tirion or GitHub writes were performed.';
       saveFinding(store, run.id, finding);
-      published += finding.attempts.some(attempt => attempt.pr !== undefined) ? 1 : 0;
     }
-    return JSON.stringify({ published });
+    store.event(run.id, context.job, 'Repair', 'repair', safe.length ? 'queued' : 'review', {
+      action: 'repair-queued-review-only',
+    });
+    return JSON.stringify({ safeCandidates: safe.length, dryRun: true, queued: safe.length });
   }
+  let proposed = 0;
+  for (const finding of safe) {
+    for (let number = 1; number <= run.settings.attempts; number++) {
+      await repairFinding(context, finding, number);
+      saveFinding(store, run.id, finding);
+      proposed += finding.attempts[number - 1]?.repaired ? 1 : 0;
+    }
+  }
+  store.event(run.id, context.job, 'Repair', 'repair', safe.length ? 'queued' : 'review', {
+    action: 'tirion-repair-queue', attempt: run.settings.attempts,
+  });
+  return JSON.stringify({ safeCandidates: safe.length, proposed, dryRun: false });
+}
+
+async function verifyStage(store: Store, run: Shift, context: Context, findings: Finding[]) {
+  let checked = 0;
+  for (const finding of findings) {
+    for (const attempt of finding.attempts.filter(item => item.repaired || item.commit)) {
+      if (!attempt.localVerified) {
+        await verifyFinding(context, finding, attempt.number);
+        checked++;
+      }
+      saveFinding(store, run.id, finding);
+    }
+  }
+  const verified = findings.filter(finding => finding.attempts.some(attempt => attempt.localVerified === true)).length;
+  return JSON.stringify({ checked, verified });
+}
+
+async function publishStage(store: Store, run: Shift, context: Context, findings: Finding[]) {
+  if (run.settings.dryRun) return JSON.stringify({ published: 0, reason: 'dry-run review-only' });
+  const cloud = new Cloud({ repository: run.settings.repository, branch: run.settings.branch, writes: true, apiLimit: limits.api });
+  const publishing: Context = { ...context, cloud };
+  let published = 0;
+  for (const finding of findings) {
+    if (!finding.attempts.some(attempt => attempt.localVerified === true)) continue;
+    await publishFinding(publishing, finding);
+    saveFinding(store, run.id, finding);
+    published += finding.attempts.some(attempt => attempt.pr !== undefined) ? 1 : 0;
+  }
+  return JSON.stringify({ published });
+}
+
+async function reportStage(store: Store, run: Shift) {
   const view = snapshot(store, run.settings, run);
   const report = await writeReports(store, view);
   store.put('reports', run.id, report);
   return report;
 }
 
+async function executeStage(store: Store, run: Shift, target: Target, job: string, stage: Stage) {
+  switch (stage) {
+    case 'discover': return discoverStage(store, run, target);
+    case 'reproduce': return reproduceStage(store, run, target, job);
+    case 'investigate': return investigateStage(store, run, target);
+    case 'repair': {
+      const findings = store.list<Finding>(`findings:${run.id}`);
+      return repairStage(store, run, { store, run, repo: target.repo, job }, findings);
+    }
+    case 'verify': {
+      const findings = store.list<Finding>(`findings:${run.id}`);
+      return verifyStage(store, run, { store, run, repo: target.repo, job }, findings);
+    }
+    case 'publish': {
+      const findings = store.list<Finding>(`findings:${run.id}`);
+      return publishStage(store, run, { store, run, repo: target.repo, job }, findings);
+    }
+    case 'report': return reportStage(store, run);
+  }
+}
+
+type WorkflowCheckpoint = { completedNodeIds?: string[] };
+
+function cycleJob(run: Shift, cycle: number) {
+  return key(`${run.id}:${run.settings.repository}:${run.settings.branch}:cycle:${cycle}`);
+}
+
+function savedShift(store: Store, run: Shift) {
+  return store.get<Shift>('shifts', run.id) ?? run;
+}
+
+function isStopped(store: Store, run: Shift) {
+  const saved = savedShift(store, run);
+  return saved.stop === true || store.get<boolean>('stop', run.id) === true || saved.status === 'stopped';
+}
+
+function isPastDeadline(run: Shift) {
+  return Date.now() >= Date.parse(run.deadline);
+}
+
+function checkpointFinished(store: Store, job: string) {
+  return store.get<WorkflowCheckpoint>('checkpoints', job)?.completedNodeIds?.includes('finish') === true;
+}
+
+function finishShift(store: Store, run: Shift, status: 'completed' | 'stopped') {
+  const saved = savedShift(store, run);
+  store.put('shifts', run.id, {
+    ...saved, status,
+    ended: saved.status === 'stopped' && saved.ended ? saved.ended : now(),
+    current: undefined,
+  });
+}
+
+function wait(milliseconds: number) {
+  return new Promise<void>(resolve => setTimeout(resolve, milliseconds));
+}
+
+function recoverFinishedCycle(store: Store, state: Shift, cycle: number, overnight: boolean) {
+  if (!cycle || state.completedCycle === cycle || !checkpointFinished(store, cycleJob(state, cycle))) return state;
+  if (!overnight) {
+    finishShift(store, state, 'completed');
+    return undefined;
+  }
+  const recovered = {
+    ...state, status: 'running', ended: undefined, lastPoll: now(), completedCycle: cycle, current: undefined,
+  };
+  store.put('shifts', recovered.id, recovered);
+  return recovered;
+}
+
+async function awaitPoll(store: Store, state: Shift, cycle: number, overnight: boolean) {
+  if (!overnight || !state.lastPoll || state.completedCycle !== cycle) return state;
+  const remaining = Date.parse(state.lastPoll) + limits.poll - Date.now();
+  if (remaining > 0) await wait(remaining);
+  const current = savedShift(store, state);
+  if (isStopped(store, current)) {
+    finishShift(store, current, 'stopped');
+    return undefined;
+  }
+  if (isPastDeadline(current)) {
+    finishShift(store, current, 'completed');
+    return undefined;
+  }
+  return current;
+}
+
+async function runCycles(store: Store, harness: Awaited<ReturnType<typeof openHarness>>, initial: Shift, target: Target) {
+  const overnight = initial.mode === 'overnight';
+  let state = initial;
+  let cycle = state.cycle ?? state.currentCycle ?? 0;
+  while (true) {
+    state = savedShift(store, state);
+    if (isStopped(store, state)) {
+      finishShift(store, state, 'stopped');
+      return;
+    }
+    if (isPastDeadline(state)) {
+      finishShift(store, state, 'completed');
+      return;
+    }
+
+    // A finished checkpoint without a poll receipt means the worker stopped
+    // between Omega completion and the scheduler receipt. Do not rerun it.
+    const recovered = recoverFinishedCycle(store, state, cycle, overnight);
+    if (!recovered) return;
+    state = recovered;
+
+    // Overnight cycles are separated by a real wall-clock poll interval. If
+    // the process was down longer, the next cycle starts immediately.
+    const polled = await awaitPoll(store, state, cycle, overnight);
+    if (!polled) return;
+    state = polled;
+
+    // Persist the recovery boundary before invoking Omega. An interrupted
+    // cycle resumes its own checkpoint; the next poll gets a distinct job.
+    cycle = state.cycle ?? state.currentCycle ?? 0;
+    if (!cycle || state.completedCycle === cycle) cycle++;
+    state = { ...state, status: 'running', ended: undefined, cycle, currentCycle: cycle, current: undefined };
+    store.put('shifts', state.id, state);
+    const job = cycleJob(state, cycle);
+
+    await workflow(store, harness, state.id, job, stages.map(stage => ({
+      stage,
+      async execute() { return executeStage(store, state, target, job, stage); },
+    })));
+
+    // Stop/deadline wins over scheduling another overnight cycle. A normal
+    // overnight completion remains running and records the real poll time.
+    state = savedShift(store, state);
+    if (isStopped(store, state)) {
+      finishShift(store, state, 'stopped');
+      return;
+    }
+    if (!overnight || isPastDeadline(state)) {
+      finishShift(store, state, 'completed');
+      return;
+    }
+    state = { ...state, status: 'running', lastPoll: now(), completedCycle: cycle, current: undefined };
+    store.put('shifts', state.id, state);
+  }
+}
+
 export async function runShift(store: Store, run: Shift) {
   const release = store.lock();
-  const harness = await openHarness(store);
-  const job = key(`${run.id}:${run.settings.repository}:${run.settings.branch}`);
+  let harness: Awaited<ReturnType<typeof openHarness>> | undefined;
+  let state = savedShift(store, run);
+  let job = cycleJob(run, run.cycle ?? run.currentCycle ?? 1);
   try {
-    const target = localTarget(store, run.settings.repository);
-    await workflow(store, harness, run.id, job, stages.map(stage => ({
-      stage,
-      async execute() { return executeStage(store, run, target, job, stage); },
-    })));
-    store.put('shifts', run.id, { ...run, status: 'completed', ended: now(), current: undefined });
+    if (state.status === 'completed' || state.status === 'stopped') return;
+    harness = await openHarness(store);
+    const target = localTarget(store, state.settings.repository);
+    await runCycles(store, harness, state, target);
   } catch (error) {
-    store.put('shifts', run.id, { ...run, status: 'failed', ended: now(), current: undefined });
-    store.event(run.id, job, 'Worker', 'shift', 'failed', { error: message(error) });
+    state = savedShift(store, run);
+    job = cycleJob(state, state.cycle ?? state.currentCycle ?? 1);
+    const stopping = isStopped(store, state);
+    const expired = isPastDeadline(state);
+    if (stopping || expired) {
+      finishShift(store, state, stopping ? 'stopped' : 'completed');
+      return;
+    }
+    store.put('shifts', state.id, { ...state, status: 'failed', ended: now(), current: undefined });
+    store.event(state.id, job, 'Worker', 'shift', 'failed', { error: message(error) });
     throw error;
   } finally {
-    await harness.stop();
+    await harness?.stop();
     release();
   }
 }
@@ -191,7 +342,11 @@ export function startShift(store: Store, mode: Shift['mode'] = 'manual', backgro
 export function resumeShift(store: Store, background = true) {
   const run = currentShift(store);
   if (!run || run.status === 'completed') throw new Error('No unfinished shift is available.');
-  store.put('shifts', run.id, { ...run, status: 'running' });
-  if (background) void runShift(store, { ...run, status: 'running' }).catch(() => undefined);
-  return { ...run, status: 'running' };
+  const resumed = { ...run, status: 'running', stop: undefined, ended: undefined };
+  store.put('shifts', run.id, resumed);
+  // A stop marker is a durable control record, so clear it when the user
+  // explicitly asks to resume this run.
+  store.put('stop', run.id, false);
+  if (background) void runShift(store, resumed).catch(() => undefined);
+  return resumed;
 }

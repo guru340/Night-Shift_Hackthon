@@ -11,7 +11,7 @@ import { openHarness, workflow } from './packages/workflows/omega.ts';
 const root = fileURLToPath(new URL('.',import.meta.url));
 process.chdir(root);
 const command=process.argv[2];
-if (!['check','start','resume','status'].includes(command)) throw Error('Choose check, start, resume or status.');
+if (!['check','start','resume','status','resume-check','status-check'].includes(command)) throw Error('Choose check, start, resume, status, resume-check or status-check.');
 const vitest='node_modules/vitest/vitest.mjs', config='vitest.flakeguard.mjs';
 for(const file of [vitest, config, 'tests/extended/workflow.test.mjs','tests/flakeguard/server.test.mjs']){
   if(!existsSync(file)) throw Error('Missing '+file+'. Install the verified suite and run npm ci first.');
@@ -20,18 +20,26 @@ for(const file of [vitest, config, 'tests/extended/workflow.test.mjs','tests/fla
 const store=new Store(root);
 const target=6*3600000;
 let stop=false,harness;
-const pointer='active-campaign';
-let state=store.get('overnight',pointer);
-if(command==='status'){
+// Keep the old key for six-hour runs. Recover trials created by older versions too.
+const readOnly = command === 'status' || command === 'status-check';
+const release = readOnly ? null : store.lock();
+const campaign = store.get('overnight','active-campaign');
+const trial = store.get('overnight','active-trial');
+const oldTrial = campaign?.trial && !campaign.done;
+const wantsTrial = ['check','resume-check','status-check'].includes(command);
+const fallback = ['resume','status'].includes(command) && (!campaign || campaign.done) && trial && !trial.done;
+const pointer = (wantsTrial || fallback) && !oldTrial ? 'active-trial' : 'active-campaign';
+let state = pointer === 'active-trial' ? trial : campaign;
+if(readOnly){
   console.log(state ? {run:state.run, cycles:state.cycles, activeSeconds:Math.floor(state.active/1000),done:state.done} : 'No run');
   store.db.close();
   process.exit(0);
 }
-const release=store.lock();
-if(command==='resume'){
-  if(!state||state.done) throw Error('No unfinished campaign. Use start for a new shift.');
+if(command==='resume'||command==='resume-check'||(command==='check'&&state&&!state.done)){
+  if(!state||state.done) throw Error('No unfinished run for this command.');
+  if(state.trial) console.log('Resuming unfinished trial:', state.run);
 }else{
-  if(state&&!state.done) throw Error('Existing campaign unfinished. Use resume.');
+  if(state&&!state.done) throw Error(state.trial?'Finish the previous trial using check.':'Existing campaign unfinished. Use resume.');
   const run=(command==='check'?'trial-':'night-')+new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,6);
   state={run,trial:command==='check',cycles:0,active:0,tests:0,failures:0,history:{},done:false};
   store.put('overnight',pointer,state);
@@ -157,7 +165,7 @@ try {
   log((!state.done?'PAUSED':state.trial?'TRIAL COMPLETE':'SIX HOURS COMPLETE')+' | activeTestSeconds='+Math.floor(state.active/1000)+' | cycles='+state.cycles);
   if(state.failures||!state.done)process.exitCode=1;
 }catch(e){
-  log('STOPPED EARLY | inspect terminal, then resume');
+  log('STOPPED EARLY | inspect terminal, then use '+(state.trial?'resume-check':'resume'));
   console.error(e);
   process.exitCode=1;
 }finally{

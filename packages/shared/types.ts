@@ -9,7 +9,9 @@ export type Settings = {
 };
 export type Shift = {
   id: string; mode: 'demo'|'manual'|'overnight'; started: string; ended?: string; deadline: string;
-  settings: Settings; status: string; lastPoll?: string; stop?: boolean; current?: string;
+  settings: Settings; status: string; lastPoll?: string; completedCycle?: number; stop?: boolean; current?: string;
+  // The persisted cycle is the recovery boundary for one Omega workflow run.
+  cycle?: number; currentCycle?: number;
 };
 export type Attempt = {
   number: number; branch: string; diff?: string; original?: string; repaired?: string; commit?: string;
