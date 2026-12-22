@@ -11,3 +11,5 @@ reports/
 dist/
 target/
 *.tsbuildinfo
+coverage/
+lcov.info
