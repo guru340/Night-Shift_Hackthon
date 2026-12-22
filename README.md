@@ -83,7 +83,7 @@ Set `STATUS_BASE_URL` to a trusted HTTPS Chat Completions API base (without `/ch
 
 ### SonarQube Cloud
 
-[Open the NightShift dashboard](https://sonarcloud.io/dashboard?id=guru340_Night-Shift_Hackthon) in the `guru340` organization. The scanner reads `sonar-project.properties`, imports `lcov.info` from the root and waits for the server's gate. A local lint or test result is not a Cloud gate verdict.
+[Open the NightShift dashboard](https://sonarcloud.io/dashboard?id=guru340_Night-Shift_Hackthon) in the `Mayank Sangwani` organization. The scanner reads `sonar-project.properties`, imports `lcov.info` from the root and waits for the server's gate. A local lint or test result is not a Cloud gate verdict.
 
 1. In the Cloud project, turn off **Automatic Analysis** under **Administration → Analysis Method**. [LCOV import requires CI-based analysis](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/test-coverage/javascript-typescript-test-coverage).
 2. In GitHub **Settings → Secrets and variables → Actions**, add `SONAR_TOKEN` as a repository secret with permission to analyze this project. Never put the token in the workflow or badge URL.
