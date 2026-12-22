@@ -1,0 +1,10 @@
+2026-12-22T03:43:51.218Z | FlakeGuard | trial-2026-12-22T03-43-51-198Z-8d7d3f | check | PID 12968 | single trial | Node v22.20.0
+2026-12-22T03:43:51.228Z | Omega regression testing with local Vitest. External integrations mocked. No PRs or repairs.
+2026-12-22T03:43:51.424Z | Cycle 1 | Scout | whole suite seed=2025934057 workers=2
+2026-12-22T03:45:30.222Z | Cycle 1 | Scout saved | tests=144 failed=0 durationMs=98785
+2026-12-22T03:45:31.835Z | Cycle 1 | Investigation | slowest | tests/extended/workflow.test.mjs / candidate is committed in isolation, verified twenty times and gated before PR readiness | 14990.792599999993ms
+2026-12-22T03:45:31.984Z | Cycle 1 | Verification | tests/extended/workflow.test.mjs seed=2025934057 workers=2
+2026-12-22T03:45:59.200Z | Cycle 1 | Verification saved | tests=15 failed=0 durationMs=27209
+2026-12-22T03:45:59.202Z | Cycle 1 | Verification | isolated file | passed | 5493.286899999999ms
+2026-12-22T03:45:59.299Z | Morning Report | Cycles=1 | activeTestSeconds=125 | tests=159 | failures=0 | mixedOutcomes=0
+2026-12-22T03:45:59.375Z | TRIAL COMPLETE | activeTestSeconds=125 | cycles=1

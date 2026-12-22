@@ -1,0 +1,217 @@
+2026-12-22T04:00:23.492Z | FlakeGuard | night-2026-12-22T04-00-23-477Z-63ea3a | start | PID 23492 | overnight | Node v22.20.0
+2026-12-22T04:00:23.501Z | Omega regression testing with local Vitest. External integrations mocked. No PRs or repairs.
+2026-12-22T04:00:25.962Z | Cycle 1 | Scout | whole suite seed=779428994 workers=2
+2026-12-22T04:02:19.874Z | Cycle 1 | Scout saved | tests=144 failed=0 durationMs=113583
+2026-12-22T04:02:20.825Z | Cycle 1 | Investigation | slowest | tests/extended/workflow.test.mjs / candidate is committed in isolation, verified twenty times and gated before PR readiness | 6240.880000000001ms
+2026-12-22T04:02:20.934Z | Cycle 1 | Verification | tests/extended/workflow.test.mjs seed=779428994 workers=2
+2026-12-22T04:03:02.382Z | Cycle 1 | Verification saved | tests=15 failed=0 durationMs=41439
+2026-12-22T04:03:02.397Z | Cycle 1 | Verification | isolated file | passed | 7213.761699999999ms
+2026-12-22T04:03:02.662Z | Morning Report | Cycles=1 | activeTestSeconds=155 | tests=159 | failures=0 | mixedOutcomes=0
+2026-12-22T04:03:02.922Z | Cycle 2 | Scout | whole suite seed=1095539379 workers=1
+2026-12-22T04:07:08.249Z | Cycle 2 | Scout saved | tests=144 failed=0 durationMs=245271
+2026-12-22T04:07:08.468Z | Cycle 2 | Investigation | slowest | tests/extended/workflow.test.mjs / candidate is committed in isolation, verified twenty times and gated before PR readiness | 12106.730599999995ms
+2026-12-22T04:07:08.568Z | Cycle 2 | Verification | tests/extended/workflow.test.mjs seed=1095539379 workers=1
+2026-12-22T04:07:38.520Z | Cycle 2 | Verification saved | tests=15 failed=0 durationMs=29948
+2026-12-22T04:07:38.524Z | Cycle 2 | Verification | isolated file | passed | 5477.013200000001ms
+2026-12-22T04:07:38.746Z | Morning Report | Cycles=2 | activeTestSeconds=430 | tests=318 | failures=0 | mixedOutcomes=0
+2026-12-22T04:07:38.999Z | Cycle 3 | Scout | whole suite seed=2110416822 workers=2
+2026-12-22T04:08:44.043Z | Cycle 3 | Scout saved | tests=146 failed=1 durationMs=65036
+2026-12-22T04:08:44.165Z | Cycle 3 | Investigation | failed | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 118.77400000000125ms
+2026-12-22T04:08:44.314Z | Cycle 3 | Verification | tests/flakeguard/shift.test.mjs seed=2110416822 workers=2
+2026-12-22T04:08:59.086Z | Cycle 3 | Verification saved | tests=5 failed=1 durationMs=14767
+2026-12-22T04:08:59.088Z | Cycle 3 | Verification | isolated file | failed | 91.20560000000114ms
+2026-12-22T04:08:59.222Z | Morning Report | Cycles=3 | activeTestSeconds=510 | tests=469 | failures=2 | mixedOutcomes=0
+2026-12-22T04:08:59.335Z | Cycle 4 | Scout | whole suite seed=1725977962 workers=1
+2026-12-22T04:10:20.574Z | Cycle 4 | Scout saved | tests=146 failed=0 durationMs=81234
+2026-12-22T04:10:20.681Z | Cycle 4 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 916.1732000000011ms
+2026-12-22T04:10:20.797Z | Cycle 4 | Verification | tests/flakeguard/shift.test.mjs seed=1725977962 workers=1
+2026-12-22T04:10:30.027Z | Cycle 4 | Verification saved | tests=5 failed=0 durationMs=9226
+2026-12-22T04:10:30.030Z | Cycle 4 | Verification | isolated file | passed | 603.8752000000004ms
+2026-12-22T04:10:30.111Z | Morning Report | Cycles=4 | activeTestSeconds=600 | tests=620 | failures=2 | mixedOutcomes=1
+2026-12-22T04:10:30.192Z | Cycle 5 | Scout | whole suite seed=593351747 workers=2
+2026-12-22T04:11:13.390Z | Cycle 5 | Scout saved | tests=146 failed=0 durationMs=43193
+2026-12-22T04:11:13.549Z | Cycle 5 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1284.7168999999994ms
+2026-12-22T04:11:13.761Z | Cycle 5 | Verification | tests/flakeguard/shift.test.mjs seed=593351747 workers=2
+2026-12-22T04:11:26.798Z | Cycle 5 | Verification saved | tests=6 failed=0 durationMs=13032
+2026-12-22T04:11:26.800Z | Cycle 5 | Verification | isolated file | passed | 631.2578999999987ms
+2026-12-22T04:11:26.874Z | Morning Report | Cycles=5 | activeTestSeconds=656 | tests=772 | failures=2 | mixedOutcomes=1
+2026-12-22T04:11:26.969Z | Cycle 6 | Scout | whole suite seed=1110201067 workers=1
+2026-12-22T04:12:36.741Z | Cycle 6 | Scout saved | tests=147 failed=0 durationMs=69766
+2026-12-22T04:12:36.871Z | Cycle 6 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1167.3561ms
+2026-12-22T04:12:36.993Z | Cycle 6 | Verification | tests/flakeguard/shift.test.mjs seed=1110201067 workers=1
+2026-12-22T04:12:48.277Z | Cycle 6 | Verification saved | tests=6 failed=0 durationMs=11281
+2026-12-22T04:12:48.280Z | Cycle 6 | Verification | isolated file | passed | 586.7368999999999ms
+2026-12-22T04:12:48.938Z | Morning Report | Cycles=6 | activeTestSeconds=737 | tests=925 | failures=2 | mixedOutcomes=1
+2026-12-22T04:12:50.014Z | Cycle 7 | Scout | whole suite seed=1624329885 workers=2
+2026-12-22T04:14:35.757Z | Cycle 7 | Scout saved | tests=147 failed=0 durationMs=105727
+2026-12-22T04:14:36.024Z | Cycle 7 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1438.7235ms
+2026-12-22T04:14:36.154Z | Cycle 7 | Verification | tests/flakeguard/shift.test.mjs seed=1624329885 workers=2
+2026-12-22T04:15:29.604Z | Cycle 7 | Verification saved | tests=6 failed=0 durationMs=53421
+2026-12-22T04:15:29.626Z | Cycle 7 | Verification | isolated file | passed | 1830.7054000000062ms
+2026-12-22T04:15:30.076Z | Morning Report | Cycles=7 | activeTestSeconds=896 | tests=1078 | failures=2 | mixedOutcomes=1
+2026-12-22T04:15:30.817Z | Cycle 8 | Scout | whole suite seed=1866175038 workers=1
+2026-12-22T04:17:50.272Z | Cycle 8 | Scout saved | tests=147 failed=0 durationMs=139448
+2026-12-22T04:17:50.449Z | Cycle 8 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1213.5819999999985ms
+2026-12-22T04:17:50.557Z | Cycle 8 | Verification | tests/flakeguard/shift.test.mjs seed=1866175038 workers=1
+2026-12-22T04:18:05.719Z | Cycle 8 | Verification saved | tests=6 failed=0 durationMs=15159
+2026-12-22T04:18:05.722Z | Cycle 8 | Verification | isolated file | passed | 991.4574999999986ms
+2026-12-22T04:18:05.880Z | Morning Report | Cycles=8 | activeTestSeconds=1051 | tests=1231 | failures=2 | mixedOutcomes=1
+2026-12-22T04:18:06.135Z | Cycle 9 | Scout | whole suite seed=362942835 workers=2
+2026-12-22T04:19:24.220Z | Cycle 9 | Scout saved | tests=147 failed=0 durationMs=78061
+2026-12-22T04:19:24.794Z | Cycle 9 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 983.7686000000031ms
+2026-12-22T04:19:25.566Z | Cycle 9 | Verification | tests/flakeguard/shift.test.mjs seed=362942835 workers=2
+2026-12-22T04:20:15.675Z | Cycle 9 | Verification saved | tests=6 failed=0 durationMs=50009
+2026-12-22T04:20:15.677Z | Cycle 9 | Verification | isolated file | passed | 3977.6267000000007ms
+2026-12-22T04:20:15.829Z | Morning Report | Cycles=9 | activeTestSeconds=1179 | tests=1384 | failures=2 | mixedOutcomes=1
+2026-12-22T04:20:16.159Z | Cycle 10 | Scout | whole suite seed=696468738 workers=1
+2026-12-22T04:24:23.498Z | Cycle 10 | Scout saved | tests=147 failed=0 durationMs=247312
+2026-12-22T04:24:23.949Z | Cycle 10 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 29719.9464ms
+2026-12-22T04:24:24.162Z | Cycle 10 | Verification | tests/flakeguard/shift.test.mjs seed=696468738 workers=1
+2026-12-22T04:24:45.233Z | Cycle 10 | Verification saved | tests=6 failed=0 durationMs=21066
+2026-12-22T04:24:45.237Z | Cycle 10 | Verification | isolated file | passed | 1978.6383999999998ms
+2026-12-22T04:24:45.412Z | Morning Report | Cycles=10 | activeTestSeconds=1447 | tests=1537 | failures=2 | mixedOutcomes=1
+2026-12-22T04:24:46.347Z | Cycle 11 | Scout | whole suite seed=402308737 workers=2
+2026-12-22T04:26:30.507Z | Cycle 11 | Scout saved | tests=147 failed=0 durationMs=104036
+2026-12-22T04:26:30.804Z | Cycle 11 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1278.0103999999992ms
+2026-12-22T04:26:30.916Z | Cycle 11 | Verification | tests/flakeguard/shift.test.mjs seed=402308737 workers=2
+2026-12-22T04:27:07.268Z | STOPPED EARLY | inspect terminal, then resume
+2026-12-22T04:38:00.961Z | FlakeGuard | night-2026-12-22T04-00-23-477Z-63ea3a | resume | PID 12392 | overnight | Node v22.20.0
+2026-12-22T04:38:00.982Z | Omega regression testing with local Vitest. External integrations mocked. No PRs or repairs.
+2026-12-22T04:38:01.082Z | Resuming cycle 11 | checkpoint=workflow_checkpoint_7db2b0ea-d893-464e-91cc-c078d1c10798 next=
+2026-12-22T04:38:01.526Z | Cycle 11 | Verification | tests/flakeguard/shift.test.mjs seed=402308737 workers=2
+2026-12-22T04:38:28.073Z | Cycle 11 | Verification saved | tests=6 failed=0 durationMs=26543
+2026-12-22T04:38:28.076Z | Cycle 11 | Verification | isolated file | passed | 1127.7939000000006ms
+2026-12-22T04:38:29.533Z | Morning Report | Cycles=11 | activeTestSeconds=1578 | tests=1690 | failures=2 | mixedOutcomes=1
+2026-12-22T04:38:29.720Z | Cycle 12 | Scout | whole suite seed=877236613 workers=1
+2026-12-22T04:40:43.454Z | Cycle 12 | Scout saved | tests=147 failed=0 durationMs=133720
+2026-12-22T04:40:43.722Z | Cycle 12 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 3237.9002999999975ms
+2026-12-22T04:40:43.857Z | Cycle 12 | Verification | tests/flakeguard/shift.test.mjs seed=877236613 workers=1
+2026-12-22T04:40:58.753Z | Cycle 12 | Verification saved | tests=6 failed=0 durationMs=14893
+2026-12-22T04:40:58.755Z | Cycle 12 | Verification | isolated file | passed | 694.9192999999996ms
+2026-12-22T04:40:58.931Z | Morning Report | Cycles=12 | activeTestSeconds=1727 | tests=1843 | failures=2 | mixedOutcomes=1
+2026-12-22T04:40:59.107Z | Cycle 13 | Scout | whole suite seed=2004358571 workers=2
+2026-12-22T04:41:39.526Z | Cycle 13 | Scout saved | tests=147 failed=0 durationMs=40414
+2026-12-22T04:41:39.690Z | Cycle 13 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1100.5829000000012ms
+2026-12-22T04:41:39.827Z | Cycle 13 | Verification | tests/flakeguard/shift.test.mjs seed=2004358571 workers=2
+2026-12-22T04:41:48.425Z | Cycle 13 | Verification saved | tests=6 failed=0 durationMs=8595
+2026-12-22T04:41:48.427Z | Cycle 13 | Verification | isolated file | passed | 550.5236999999997ms
+2026-12-22T04:41:48.536Z | Morning Report | Cycles=13 | activeTestSeconds=1776 | tests=1996 | failures=2 | mixedOutcomes=1
+2026-12-22T04:41:48.725Z | Cycle 14 | Scout | whole suite seed=806624468 workers=1
+2026-12-22T04:42:45.570Z | Cycle 14 | Scout saved | tests=147 failed=0 durationMs=56836
+2026-12-22T04:42:45.679Z | Cycle 14 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 686.2179999999998ms
+2026-12-22T04:42:45.780Z | Cycle 14 | Verification | tests/flakeguard/shift.test.mjs seed=806624468 workers=1
+2026-12-22T04:43:00.995Z | Cycle 14 | Verification saved | tests=6 failed=0 durationMs=15210
+2026-12-22T04:43:00.997Z | Cycle 14 | Verification | isolated file | passed | 731.1196ms
+2026-12-22T04:43:01.132Z | Morning Report | Cycles=14 | activeTestSeconds=1848 | tests=2149 | failures=2 | mixedOutcomes=1
+2026-12-22T04:43:01.285Z | Cycle 15 | Scout | whole suite seed=1113874883 workers=2
+2026-12-22T04:43:37.687Z | Cycle 15 | Scout saved | tests=147 failed=0 durationMs=36397
+2026-12-22T04:43:37.821Z | Cycle 15 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 679.8616999999995ms
+2026-12-22T04:43:37.952Z | Cycle 15 | Verification | tests/flakeguard/shift.test.mjs seed=1113874883 workers=2
+2026-12-22T04:43:47.294Z | Cycle 15 | Verification saved | tests=6 failed=0 durationMs=9338
+2026-12-22T04:43:47.296Z | Cycle 15 | Verification | isolated file | passed | 551.8796000000002ms
+2026-12-22T04:43:47.422Z | Morning Report | Cycles=15 | activeTestSeconds=1893 | tests=2302 | failures=2 | mixedOutcomes=1
+2026-12-22T04:43:47.535Z | Cycle 16 | Scout | whole suite seed=1006246808 workers=1
+2026-12-22T04:44:45.381Z | Cycle 16 | Scout saved | tests=147 failed=0 durationMs=57841
+2026-12-22T04:44:45.503Z | Cycle 16 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 640.9616999999998ms
+2026-12-22T04:44:45.647Z | Cycle 16 | Verification | tests/flakeguard/shift.test.mjs seed=1006246808 workers=1
+2026-12-22T04:45:05.419Z | Cycle 16 | Verification saved | tests=6 failed=0 durationMs=19767
+2026-12-22T04:45:05.420Z | Cycle 16 | Verification | isolated file | passed | 1055.5877ms
+2026-12-22T04:45:05.536Z | Morning Report | Cycles=16 | activeTestSeconds=1971 | tests=2455 | failures=2 | mixedOutcomes=1
+2026-12-22T04:45:05.673Z | Cycle 17 | Scout | whole suite seed=976014395 workers=2
+2026-12-22T04:45:55.558Z | Cycle 17 | Scout saved | tests=147 failed=0 durationMs=49879
+2026-12-22T04:45:55.687Z | Cycle 17 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 880.9899999999998ms
+2026-12-22T04:45:55.825Z | Cycle 17 | Verification | tests/flakeguard/shift.test.mjs seed=976014395 workers=2
+2026-12-22T04:46:06.544Z | Cycle 17 | Verification saved | tests=6 failed=0 durationMs=10715
+2026-12-22T04:46:06.546Z | Cycle 17 | Verification | isolated file | passed | 692.3113000000003ms
+2026-12-22T04:46:06.698Z | Morning Report | Cycles=17 | activeTestSeconds=2032 | tests=2608 | failures=2 | mixedOutcomes=1
+2026-12-22T04:46:06.859Z | Cycle 18 | Scout | whole suite seed=923375135 workers=1
+2026-12-22T04:47:26.233Z | Cycle 18 | Scout saved | tests=147 failed=0 durationMs=79360
+2026-12-22T04:47:26.440Z | Cycle 18 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 584.7645999999995ms
+2026-12-22T04:47:26.858Z | Cycle 18 | Verification | tests/flakeguard/shift.test.mjs seed=923375135 workers=1
+2026-12-22T04:48:07.050Z | Cycle 18 | Verification saved | tests=6 failed=0 durationMs=40164
+2026-12-22T04:48:07.072Z | Cycle 18 | Verification | isolated file | passed | 1682.4478999999992ms
+2026-12-22T04:48:07.631Z | Morning Report | Cycles=18 | activeTestSeconds=2151 | tests=2761 | failures=2 | mixedOutcomes=1
+2026-12-22T04:48:08.185Z | Cycle 19 | Scout | whole suite seed=204566793 workers=2
+2026-12-22T04:49:21.016Z | Cycle 19 | Scout saved | tests=147 failed=0 durationMs=72713
+2026-12-22T04:49:21.421Z | Cycle 19 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 942.0947999999989ms
+2026-12-22T04:49:21.565Z | Cycle 19 | Verification | tests/flakeguard/shift.test.mjs seed=204566793 workers=2
+2026-12-22T04:49:35.475Z | Cycle 19 | Verification saved | tests=6 failed=0 durationMs=13906
+2026-12-22T04:49:35.477Z | Cycle 19 | Verification | isolated file | passed | 1127.4956999999995ms
+2026-12-22T04:49:35.655Z | Morning Report | Cycles=19 | activeTestSeconds=2238 | tests=2914 | failures=2 | mixedOutcomes=1
+2026-12-22T04:49:35.888Z | Cycle 20 | Scout | whole suite seed=166114886 workers=1
+2026-12-22T04:52:27.308Z | Cycle 20 | Scout saved | tests=147 failed=0 durationMs=171024
+2026-12-22T04:52:38.772Z | Cycle 20 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1250.6252999999997ms
+2026-12-22T04:52:44.698Z | Cycle 20 | Verification | tests/flakeguard/shift.test.mjs seed=166114886 workers=1
+2026-12-22T04:53:36.084Z | Cycle 20 | Verification saved | tests=6 failed=0 durationMs=49955
+2026-12-22T04:53:36.103Z | Cycle 20 | Verification | isolated file | passed | 1477.9065999999984ms
+2026-12-22T04:53:36.696Z | Morning Report | Cycles=20 | activeTestSeconds=2459 | tests=3067 | failures=2 | mixedOutcomes=1
+2026-12-22T04:53:36.888Z | Cycle 21 | Scout | whole suite seed=732828901 workers=2
+2026-12-22T05:07:46.836Z | FlakeGuard | night-2026-12-22T04-00-23-477Z-63ea3a | resume | PID 17144 | overnight | Node v22.20.0
+2026-12-22T05:07:46.859Z | Omega regression testing with local Vitest. External integrations mocked. No PRs or repairs.
+2026-12-22T05:07:47.010Z | Resuming cycle 21 | checkpoint=workflow_checkpoint_f43280b7-6a9c-4cc7-b0ce-9cce04801786 next=reproduce
+2026-12-22T05:07:47.299Z | Cycle 21 | Scout | whole suite seed=732828901 workers=2
+2026-12-22T05:08:26.949Z | Cycle 21 | Scout saved | tests=147 failed=0 durationMs=39643
+2026-12-22T05:08:27.522Z | Cycle 21 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 922.0142999999989ms
+2026-12-22T05:08:27.775Z | Cycle 21 | Verification | tests/flakeguard/shift.test.mjs seed=732828901 workers=2
+2026-12-22T05:08:37.051Z | Cycle 21 | Verification saved | tests=6 failed=0 durationMs=9258
+2026-12-22T05:08:37.054Z | Cycle 21 | Verification | isolated file | passed | 632.0719000000008ms
+2026-12-22T05:08:37.166Z | Morning Report | Cycles=21 | activeTestSeconds=2508 | tests=3220 | failures=2 | mixedOutcomes=1
+2026-12-22T05:08:37.293Z | Cycle 22 | Scout | whole suite seed=976787787 workers=1
+2026-12-22T05:09:30.304Z | Cycle 22 | Scout saved | tests=147 failed=0 durationMs=53005
+2026-12-22T05:09:30.421Z | Cycle 22 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 556.9215000000004ms
+2026-12-22T05:09:30.561Z | Cycle 22 | Verification | tests/flakeguard/shift.test.mjs seed=976787787 workers=1
+2026-12-22T05:09:40.760Z | Cycle 22 | Verification saved | tests=6 failed=0 durationMs=10190
+2026-12-22T05:09:40.761Z | Cycle 22 | Verification | isolated file | passed | 557.1318999999994ms
+2026-12-22T05:09:40.887Z | Morning Report | Cycles=22 | activeTestSeconds=2571 | tests=3373 | failures=2 | mixedOutcomes=1
+2026-12-22T05:09:40.998Z | Cycle 23 | Scout | whole suite seed=138502575 workers=2
+2026-12-22T05:10:16.160Z | Cycle 23 | Scout saved | tests=147 failed=0 durationMs=35156
+2026-12-22T05:10:16.290Z | Cycle 23 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 704.0544ms
+2026-12-22T05:10:16.385Z | Cycle 23 | Verification | tests/flakeguard/shift.test.mjs seed=138502575 workers=2
+2026-12-22T05:10:25.587Z | Cycle 23 | Verification saved | tests=6 failed=0 durationMs=9199
+2026-12-22T05:10:25.589Z | Cycle 23 | Verification | isolated file | passed | 621.8128999999999ms
+2026-12-22T05:10:25.704Z | Morning Report | Cycles=23 | activeTestSeconds=2615 | tests=3526 | failures=2 | mixedOutcomes=1
+2026-12-22T05:10:25.823Z | Cycle 24 | Scout | whole suite seed=1606070766 workers=1
+2026-12-22T05:11:16.488Z | Cycle 24 | Scout saved | tests=147 failed=0 durationMs=50660
+2026-12-22T05:11:16.636Z | Cycle 24 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 690.5607ms
+2026-12-22T05:11:16.938Z | Cycle 24 | Verification | tests/flakeguard/shift.test.mjs seed=1606070766 workers=1
+2026-12-22T05:11:25.794Z | Cycle 24 | Verification saved | tests=6 failed=0 durationMs=8842
+2026-12-22T05:11:25.796Z | Cycle 24 | Verification | isolated file | passed | 616.3389999999999ms
+2026-12-22T05:11:25.901Z | Morning Report | Cycles=24 | activeTestSeconds=2675 | tests=3679 | failures=2 | mixedOutcomes=1
+2026-12-22T05:11:26.015Z | Cycle 25 | Scout | whole suite seed=1462341340 workers=2
+2026-12-22T05:12:48.882Z | Cycle 25 | Scout saved | tests=147 failed=0 durationMs=82860
+2026-12-22T05:12:49.078Z | Cycle 25 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 922.3672000000006ms
+2026-12-22T05:12:49.210Z | Cycle 25 | Verification | tests/flakeguard/shift.test.mjs seed=1462341340 workers=2
+2026-12-22T05:12:57.014Z | STOPPED EARLY | inspect terminal, then resume
+2026-12-22T05:17:10.928Z | FlakeGuard | night-2026-12-22T04-00-23-477Z-63ea3a | resume | PID 20072 | overnight | Node v22.20.0
+2026-12-22T05:17:10.932Z | Omega regression testing with local Vitest. External integrations mocked. No PRs or repairs.
+2026-12-22T05:17:10.993Z | Resuming cycle 25 | checkpoint=workflow_checkpoint_a2b9bb76-f7a8-4b85-b689-96ca09c89dd9 next=
+2026-12-22T05:17:11.428Z | Cycle 25 | Verification | tests/flakeguard/shift.test.mjs seed=1462341340 workers=2
+2026-12-22T05:17:40.986Z | Cycle 25 | Verification saved | tests=6 failed=0 durationMs=29550
+2026-12-22T05:17:40.988Z | Cycle 25 | Verification | isolated file | passed | 1510.7434999999969ms
+2026-12-22T05:17:41.926Z | Morning Report | Cycles=25 | activeTestSeconds=2787 | tests=3832 | failures=2 | mixedOutcomes=1
+2026-12-22T05:17:42.094Z | Cycle 26 | Scout | whole suite seed=1459794691 workers=1
+2026-12-22T05:19:26.139Z | Cycle 26 | Scout saved | tests=147 failed=0 durationMs=104037
+2026-12-22T05:19:26.424Z | Cycle 26 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1188.3483000000015ms
+2026-12-22T05:19:26.596Z | Cycle 26 | Verification | tests/flakeguard/shift.test.mjs seed=1459794691 workers=1
+2026-12-22T05:19:42.695Z | Cycle 26 | Verification saved | tests=6 failed=0 durationMs=16095
+2026-12-22T05:19:42.698Z | Cycle 26 | Verification | isolated file | passed | 1721.5148000000008ms
+2026-12-22T05:19:43.119Z | Morning Report | Cycles=26 | activeTestSeconds=2907 | tests=3985 | failures=2 | mixedOutcomes=1
+2026-12-22T05:19:43.578Z | Cycle 27 | Scout | whole suite seed=212292898 workers=2
+2026-12-22T06:36:41.105Z | FlakeGuard | night-2026-12-22T04-00-23-477Z-63ea3a | resume | PID 23460 | overnight | Node v22.20.0
+2026-12-22T06:36:41.111Z | Omega regression testing with local Vitest. External integrations mocked. No PRs or repairs.
+2026-12-22T06:36:41.261Z | Resuming cycle 27 | checkpoint=workflow_checkpoint_d17c06ee-9440-41eb-8711-a2d66663834c next=reproduce
+2026-12-22T06:36:41.485Z | Cycle 27 | Scout | whole suite seed=212292898 workers=2
+2026-12-22T06:37:56.571Z | Cycle 27 | Scout saved | tests=147 failed=0 durationMs=75081
+2026-12-22T06:37:58.197Z | Cycle 27 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1500.8663000000015ms
+2026-12-22T06:37:58.585Z | Cycle 27 | Verification | tests/flakeguard/shift.test.mjs seed=212292898 workers=2
+2026-12-22T06:38:28.095Z | Cycle 27 | Verification saved | tests=6 failed=0 durationMs=29503
+2026-12-22T06:38:28.097Z | Cycle 27 | Verification | isolated file | passed | 2237.646499999999ms
+2026-12-22T06:38:28.329Z | Morning Report | Cycles=27 | activeTestSeconds=3012 | tests=4138 | failures=2 | mixedOutcomes=1
+2026-12-22T06:38:28.665Z | Cycle 28 | Scout | whole suite seed=93178428 workers=1
+2026-12-22T06:41:40.566Z | Cycle 28 | Scout saved | tests=147 failed=0 durationMs=191889
+2026-12-22T06:41:40.691Z | Cycle 28 | Investigation | inconsistent | tests/flakeguard/shift.test.mjs / manual shifts persist one cycle and never schedule a second cycle | 1614.4732999999978ms
+2026-12-22T06:41:40.805Z | Cycle 28 | Verification | tests/flakeguard/shift.test.mjs seed=93178428 workers=1
+2026-12-22T06:41:52.695Z | Cycle 28 | Verification saved | tests=6 failed=0 durationMs=11888
+2026-12-22T06:41:52.697Z | Cycle 28 | Verification | isolated file | passed | 666.1628000000001ms
+2026-12-22T06:41:52.833Z | Morning Report | Cycles=28 | activeTestSeconds=3216 | tests=4291 | failures=2 | mixedOutcomes=1
+2026-12-22T06:41:52.982Z | Cycle 29 | Scout | whole suite seed=1782978576 workers=2
