@@ -5,12 +5,20 @@ import { fixture } from '../flakeguard/fixture.mjs';
 import { settings, authorized } from '../../packages/shared/config.ts';
 import { startShift, currentShift, resumeShift, runShift, stages } from '../../packages/workflows/shift.ts';
 import { checkout, tree, testPath } from '../../packages/integrations/git.ts';
-import { runMaven } from '../../packages/agents/java.ts';
+import { classify, extractSeed, runMaven } from '../../packages/agents/java.ts';
 import { repair, verify, publish, compare, checkTime } from '../../packages/agents/verification.ts';
 import { propose } from '../../packages/integrations/tirion.ts';
 import { CommandSubagentRunner } from '@future-agi/omega-core';
 
 vi.mock('../../packages/agents/java.ts', async original=>({...await original(),runMaven:vi.fn()}));
+const verificationCalls=vi.hoisted(()=>({repair:vi.fn(),verify:vi.fn(),publish:vi.fn()}));
+vi.mock('../../packages/agents/verification.ts', async original=>{
+  const actual=await original();
+  return {...actual,
+    repair:vi.fn(async(...args)=>{verificationCalls.repair(...args);return actual.repair(...args)}),
+    verify:vi.fn(async(...args)=>{verificationCalls.verify(...args);return actual.verify(...args)}),
+    publish:vi.fn(async(...args)=>{verificationCalls.publish(...args);return actual.publish(...args)})};
+});
 const file='src/test/java/demo/JobTest.java';
 const source=`package demo;
 class JobTest {
@@ -22,8 +30,13 @@ class JobTest {
 }`;
 const selector='demo.JobTest#works';
 const batch=(passed=true)=>({ok:true,conditions:'local',coverage:87,duration:13,
-  results:[{test:selector,passed,duration:10,trace:passed?'':'AssertionError'}]});
-beforeEach(()=>{runMaven.mockReset().mockImplementation(async()=>batch())});
+  results:[{test:selector,passed,duration:10,trace:passed?'':'AssertionError Seed: 99',...(passed?{}:{seed:'99'})}]});
+beforeEach(()=>{
+  runMaven.mockReset().mockImplementation(async()=>batch());
+  verificationCalls.repair.mockReset();
+  verificationCalls.verify.mockReset();
+  verificationCalls.publish.mockReset();
+});
 afterEach(()=>{vi.restoreAllMocks()});
 function project(t) {
   const {root,store}=fixture(t);
@@ -69,17 +82,30 @@ test('unpinned remote work fails closed and releases the lock',async t=>{
 });
 test('local Omega shift discovers, reproduces, diagnoses and publishes durable evidence',async t=>{
   const {store,root,run}=project(t);
+  runMaven.mockResolvedValueOnce(batch(true)); // full-suite baseline
   runMaven.mockResolvedValueOnce(batch(false));
+  runMaven.mockResolvedValueOnce(batch(true));
   await runShift(store,run);
   expect(currentShift(store).status).toBe('completed');
   const findings=store.list('findings:'+run.id);
-  expect(findings[0]).toMatchObject({classification:'flaky',test:selector});
+  expect(findings[0]).toMatchObject({classification:'flaky',test:selector,seeds:['99'],evidence:{seeds:['99'],traces:['AssertionError Seed: 99']}});
   const timeline=store.events(run.id);
   expect(timeline.filter(e=>e.status==='checkpoint').map(e=>e.stage)).toEqual(stages);
   const report=join(root,store.get('reports',run.id));
   expect(readFileSync(report,'utf8')).toContain(selector);
   await runShift(store,run);
-  expect(runMaven).toHaveBeenCalledTimes(2);
+  expect(runMaven).toHaveBeenCalledTimes(3);
+  expect(verificationCalls.repair).not.toHaveBeenCalled();
+  expect(verificationCalls.publish).not.toHaveBeenCalled();
+});
+test('seeds are extracted only from explicit failure evidence and strict classification matches conditions',()=>{
+  expect(extractSeed('AssertionError seed: 12345')).toBe('12345');
+  expect(extractSeed('failing seed=abc-9')).toBe('abc-9');
+  expect(extractSeed('Seed: "42"')).toBe('42');
+  expect(extractSeed('AssertionError without replay data')).toBeUndefined();
+  const observed=(passed,conditions)=>({ok:true,conditions,coverage:null,duration:1,results:[{test:selector,passed,duration:1,trace:passed?'':'seed: 42',seed:passed?undefined:'42'}]});
+  expect(classify([observed(true,'same'),observed(false,'same')],selector)).toBe('flaky');
+  expect(classify([observed(true,'same'),observed(false,'different')],selector)).toBe('inconclusive');
 });
 test('real local worktree keeps its baseline and rejects invalid branches and files',t=>{
   const {store}=project(t);

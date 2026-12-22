@@ -16,9 +16,16 @@ export type Attempt = {
   after: Batch[]; suite?: Batch; error?: string; localVerified?: boolean; gate?: Gate;
   pr?: { number: number; url: string; sha: string }; ready?: boolean;
 };
+export type FindingEvidence = {
+  conditions: string[];
+  seeds: string[];
+  traces: string[];
+};
 export type Finding = {
   id: string; sha: string; test: string; file: string; before: Batch[]; baseline?: Batch;
   classification: 'flaky'|'failing'|'passing'|'inconclusive'; diagnosis?: ReturnType<typeof diagnose>;
+  // Seeds and failure traces are copied from real isolated observations only.
+  seeds?: string[]; failureTrace?: string; evidence?: FindingEvidence;
   attempts: Attempt[]; status: string; review?: string; trust?: string;
 };
 export type Snapshot = {

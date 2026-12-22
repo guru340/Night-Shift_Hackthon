@@ -6,12 +6,20 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 
+export interface TestResult {
+  test: string;
+  passed: boolean;
+  duration: number;
+  trace: string;
+  seed?: string;
+}
+
 export interface Batch {
   ok: boolean;
   duration: number;
   conditions: string;
   coverage: number | null;
-  results: { test: string; passed: boolean; duration: number; trace: string }[];
+  results: TestResult[];
   error?: string;
 }
 
@@ -197,6 +205,14 @@ function traceText(value: unknown): string {
   return typeof value === 'string' ? value.slice(0, 8192) : '';
 }
 
+// Surefire and property-based test libraries commonly print a replay value in one
+// of these forms.  Do not derive a value from a test name or from random output:
+// a seed is evidence only when the failure/error trace explicitly contains it.
+export function extractSeed(trace: string): string | undefined {
+  const match = /\bseed\s*[:=]\s*["']?([^\s,;)}\]"']+)["']?/i.exec(trace);
+  return match?.[1];
+}
+
 function testResults(data: string): Batch['results'] {
   const cases: TestCase[] | undefined = parseXml(data).testsuite?.testcase;
   if (!Array.isArray(cases)) throw new Error('Missing Surefire test cases');
@@ -208,7 +224,11 @@ function testResults(data: string): Batch['results'] {
       throw new Error('Invalid Surefire test case');
     }
     const failure = item.failure ?? item.error;
-    return [{ test, passed: failure === undefined, duration: Math.round(duration), trace: traceText(failure) }];
+    const trace = traceText(failure);
+    const result: TestResult = { test, passed: failure === undefined, duration: Math.round(duration), trace };
+    const seed = failure === undefined ? undefined : extractSeed(trace);
+    if (seed !== undefined) result.seed = seed;
+    return [result];
   });
 }
 
